@@ -1,8 +1,6 @@
 # PKR Amount
 
-[![Latest Version on Packagist](https://img.shields.io/packagist/v/asimcreative/pkr-amount.svg?style=flat-square)](https://packagist.org/packages/asimcreative/pkr-amount)
-[![Total Downloads](https://img.shields.io/packagist/dt/asimcreative/pkr-amount.svg?style=flat-square)](https://packagist.org/packages/asimcreative/pkr-amount)
-[![PHP Version](https://img.shields.io/packagist/php-v/asimcreative/pkr-amount.svg?style=flat-square)](https://packagist.org/packages/asimcreative/pkr-amount)
+[![PHP 8.2+](https://img.shields.io/badge/PHP-8.2%2B-777BB4?style=flat-square&logo=php&logoColor=white)](https://www.php.net)
 [![Dependencies](https://img.shields.io/badge/dependencies-none-brightgreen.svg?style=flat-square)](composer.json)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square)](LICENSE)
 
@@ -33,8 +31,11 @@ Pkr::cheque(123456.75);         // "Rupees One Lakh Twenty-Three Thousand Four H
 
 ## Installation
 
+Not on Packagist yet, so Composer installs it straight from GitHub.
+
 ```bash
-composer require asimcreative/pkr-amount
+composer config repositories.pkr-amount vcs https://github.com/asimcreative/pkr-amount
+composer require asimcreative/pkr-amount:^1.0
 ```
 
 ## Usage
