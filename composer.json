@@ -1,0 +1,55 @@
+{
+    "name": "asimcreative/pkr-amount",
+    "description": "Format Pakistani Rupee amounts for invoices, cheques and receipts: 1,23,45,678.50 grouping, Lac/Crore short form, and amount in words.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "pkr",
+        "pakistan",
+        "rupee",
+        "currency",
+        "money",
+        "number-to-words",
+        "amount-in-words",
+        "cheque",
+        "lakh",
+        "crore",
+        "invoice"
+    ],
+    "homepage": "https://github.com/asimcreative/pkr-amount",
+    "authors": [
+        {
+            "name": "Muhammad Asim Saleem",
+            "homepage": "https://www.asimsaleem.dev",
+            "role": "Developer"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/asimcreative/pkr-amount/issues",
+        "source": "https://github.com/asimcreative/pkr-amount"
+    },
+    "require": {
+        "php": "^8.2"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.0 || ^12.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "AsimCreative\\PkrAmount\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "AsimCreative\\PkrAmount\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit"
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
