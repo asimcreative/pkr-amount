@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## 1.0.1 - 2026-12-16
+
+### Changed
+
+- README: install instructions now add the GitHub repository as a Composer VCS repository first, because the package is not on Packagist yet.
+- README: removed the Packagist version and download badges, which showed "not found".
+
 ## 1.0.0 - 2026-12-16
 
 ### Added
