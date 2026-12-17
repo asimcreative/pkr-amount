@@ -2,8 +2,7 @@
 
 All notable changes to `asimcreative/pkr-amount` are documented in this file.
 
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
-and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
@@ -18,12 +17,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- `Pkr::format()` with South Asian digit grouping (`1,23,45,678.50`), configurable decimals,
-  optional `Rs.` / `PKR` / `₨` prefix and minus or parentheses style for negatives.
-- `Pkr::short()` for Thousand, Lac, Crore and Arab (`12.5 Lac`, `2.3 Crore`), with precision,
-  Lac/Lakh spelling, custom labels and separator.
-- `Pkr::words()` for amounts in English words using the Pakistani numbering system,
-  including paisa, singular "Rupee" and negative amounts.
+- `Pkr::format()` with South Asian digit grouping (`1,23,45,678.50`), configurable decimals, optional `Rs.` / `PKR` / `₨` prefix and minus or parentheses style for negatives.
+- `Pkr::short()` for Thousand, Lac, Crore and Arab (`12.5 Lac`, `2.3 Crore`), with precision, Lac/Lakh spelling, custom labels and separator.
+- `Pkr::words()` for amounts in English words using the Pakistani numbering system, including paisa, singular "Rupee" and negative amounts.
 - `Pkr::cheque()` for cheque wording (`Rupees ... Only`).
-- Exact decimal handling for int, float and numeric-string input, with half-away-from-zero rounding
-  and no float arithmetic.
+- Exact decimal handling for int, float and numeric-string input, with half-away-from-zero rounding and no float arithmetic.
