@@ -1,18 +1,14 @@
-# PKR Amount
+# PKR Amount: format Pakistani Rupee amounts in lakh/crore and words
 
-[![CI](https://github.com/asimcreative/pkr-amount/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/pkr-amount/actions/workflows/ci.yml)
-[![Latest Version](https://img.shields.io/packagist/v/asimcreative/pkr-amount.svg)](https://packagist.org/packages/asimcreative/pkr-amount)
-[![Total Downloads](https://img.shields.io/packagist/dt/asimcreative/pkr-amount.svg)](https://packagist.org/packages/asimcreative/pkr-amount)
-[![PHP 8.2+](https://img.shields.io/badge/PHP-8.2%2B-777BB4?style=flat-square&logo=php&logoColor=white)](https://www.php.net)
-[![Dependencies](https://img.shields.io/badge/dependencies-none-brightgreen.svg?style=flat-square)](composer.json)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square)](LICENSE)
+PKR Amount is a free, open-source PHP 8.2+ library for invoices, cheques and receipts that formats Pakistani Rupee amounts with lakh and crore grouping (`1,23,45,678.50`), short forms (`1.2 Crore`) and amounts in English words, with no dependencies and no float rounding surprises. It is built by [Muhammad Asim Saleem](https://www.asimsaleem.dev).
 
-**Format Pakistani Rupee amounts the way invoices, cheques and receipts need them.**
+[![CI](https://github.com/asimcreative/pkr-amount/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/pkr-amount/actions/workflows/ci.yml) [![Latest Version](https://img.shields.io/packagist/v/asimcreative/pkr-amount.svg)](https://packagist.org/packages/asimcreative/pkr-amount) [![Total Downloads](https://img.shields.io/packagist/dt/asimcreative/pkr-amount.svg)](https://packagist.org/packages/asimcreative/pkr-amount) [![PHP 8.2+](https://img.shields.io/badge/PHP-8.2%2B-777BB4?style=flat-square&logo=php&logoColor=white)](https://www.php.net) [![Dependencies](https://img.shields.io/badge/dependencies-none-brightgreen.svg?style=flat-square)](composer.json) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square)](LICENSE)
 
-`number_format()` gives you `12,345,678.50`. A Pakistani invoice needs
-`1,23,45,678.50`, a property listing needs `1.2 Crore`, and a cheque needs
-`Rupees One Crore Twenty-Three Lakh ... Only`. This package does all three,
-with no dependencies and no float rounding surprises.
+```bash
+composer require asimcreative/pkr-amount
+```
+
+`number_format()` gives you `12,345,678.50`. A Pakistani invoice needs `1,23,45,678.50`, a property listing needs `1.2 Crore`, and a cheque needs `Rupees One Crore Twenty-Three Lakh ... Only`. This package does all three, with no dependencies and no float rounding surprises.
 
 ```php
 use AsimCreative\PkrAmount\Pkr;
@@ -25,11 +21,12 @@ Pkr::words(123456.75);          // "One Lakh Twenty-Three Thousand Four Hundred 
 Pkr::cheque(123456.75);         // "Rupees One Lakh Twenty-Three Thousand Four Hundred Fifty-Six and Seventy-Five Paisa Only"
 ```
 
+## Features
+
 - South Asian digit grouping (thousand, lakh, crore, arab).
 - Short form with Thousand, Lac, Crore and Arab.
 - Amount in English words, plus a cheque variant.
-- Accepts `int`, `float` and numeric strings; all maths is done on decimal
-  strings, so `19.99` stays `19.99` and `0.1 + 0.2` is `0.30`.
+- Accepts `int`, `float` and numeric strings; all maths is done on decimal strings, so `19.99` stays `19.99` and `0.1 + 0.2` is `0.30`.
 - Framework-agnostic, zero runtime dependencies, PHP 8.2+.
 
 ## Installation
@@ -40,8 +37,7 @@ composer require asimcreative/pkr-amount
 
 ## Usage
 
-Everything is a static method on `AsimCreative\PkrAmount\Pkr`. Options are
-named arguments, so you only pass what you need.
+Everything is a static method on `AsimCreative\PkrAmount\Pkr`. Options are named arguments, so you only pass what you need.
 
 ### Digit grouping: `Pkr::format()`
 
@@ -68,8 +64,7 @@ Pkr::format(-1500, symbol: true);                     // "-Rs. 1,500.00"
 Pkr::format(-1500, symbol: true, parentheses: true);  // "(Rs. 1,500.00)"
 ```
 
-The prefix is always followed by one space. A value that rounds to zero is
-never shown as negative (`Pkr::format(-0.001)` is `"0.00"`).
+The prefix is always followed by one space. A value that rounds to zero is never shown as negative (`Pkr::format(-0.001)` is `"0.00"`).
 
 ### Short form: `Pkr::short()`
 
@@ -92,11 +87,9 @@ How it works:
 | 1,00,00,000 | Crore |
 | 1,00,00,00,000 | Arab |
 
-- Thousands are written as **"45 Thousand"** by default, to match the other
-  unit words. Use `labels: ['thousand' => 'K'], separator: ''` for `"45K"`.
+- Thousands are written as **"45 Thousand"** by default, to match the other unit words. Use `labels: ['thousand' => 'K'], separator: ''` for `"45K"`.
 - At most one decimal by default; trailing zeros are dropped.
-- A value that rounds up to 100 of a unit moves to the next unit:
-  `Pkr::short(9999999)` is `"1 Crore"`, not `"100 Lac"`.
+- A value that rounds up to 100 of a unit moves to the next unit: `Pkr::short(9999999)` is `"1 Crore"`, not `"100 Lac"`.
 - From 100 Arab upwards the count of Arab is grouped: `"1,25,000 Arab"`.
 
 Options:
@@ -136,10 +129,8 @@ Rules:
 - Numbering: Hundred, Thousand, Lakh, Crore, Arab.
 - No "and" inside the number; "and" only joins rupees and paisa.
 - "Rupee" for exactly one rupee, "Rupees" otherwise. "Paisa" for any number of paisa.
-- Paisa are rounded half away from zero to two digits first, so `19.995` is
-  "Twenty Rupees".
-- Amounts of 100 Arab or more are expressed as a count of Arab, e.g.
-  `"One Hundred Arab Rupees"`; higher units such as Kharab are not used.
+- Paisa are rounded half away from zero to two digits first, so `19.995` is "Twenty Rupees".
+- Amounts of 100 Arab or more are expressed as a count of Arab, e.g. `"One Hundred Arab Rupees"`; higher units such as Kharab are not used.
 
 ### Cheque wording: `Pkr::cheque()`
 
@@ -156,8 +147,7 @@ Pkr::cheque(-500);          // throws InvalidArgumentException
 
 ### Using it in Laravel Blade
 
-The package has no Laravel dependency, but a directive takes three lines in a
-service provider's `boot()` method:
+The package has no Laravel dependency, but a directive takes three lines in a service provider's `boot()` method:
 
 ```php
 use Illuminate\Support\Facades\Blade;
@@ -174,19 +164,12 @@ Blade::directive('pkr', fn (string $expression) => "<?php echo e(\\AsimCreative\
 All methods accept `int|float|string`:
 
 - **int**: used as-is, including `PHP_INT_MIN` and `PHP_INT_MAX`.
-- **numeric string**: `"1500"`, `"-1500.75"`, `"+.5"`, `"1.5e6"`, with
-  surrounding whitespace allowed. Strings have no size limit, so use them for
-  amounts that must stay exact beyond float precision (about 15 significant digits).
-- **float**: converted to the shortest decimal string that maps back to the same
-  float (the same digits PHP prints with `var_export()`), without depending on
-  the `precision` ini setting. `19.99` becomes `"19.99"`, not
-  `19.98999999999999843...`, and `1.005` rounds to `1.01`.
+- **numeric string**: `"1500"`, `"-1500.75"`, `"+.5"`, `"1.5e6"`, with surrounding whitespace allowed. Strings have no size limit, so use them for amounts that must stay exact beyond float precision (about 15 significant digits).
+- **float**: converted to the shortest decimal string that maps back to the same float (the same digits PHP prints with `var_export()`), without depending on the `precision` ini setting. `19.99` becomes `"19.99"`, not `19.98999999999999843...`, and `1.005` rounds to `1.01`.
 
 After that, rounding works on the decimal digits only. No float arithmetic is used.
 
-Invalid input throws `InvalidArgumentException`: empty strings, text,
-thousands separators (`"1,500"` is rejected on purpose, because a comma can also
-be a decimal separator), `INF` and `NAN`.
+Invalid input throws `InvalidArgumentException`: empty strings, text, thousands separators (`"1,500"` is rejected on purpose, because a comma can also be a decimal separator), `INF` and `NAN`.
 
 ## API reference
 
@@ -210,8 +193,7 @@ Parameters:
 | `$separator` | Between the number and the unit in `short()`. |
 | `$hyphen` | `"Twenty-Three"` (`true`) or `"Twenty Three"` (`false`). |
 
-Constants: `Pkr::SYMBOL` (`Rs.`), `Pkr::SYMBOL_PKR` (`PKR`),
-`Pkr::SYMBOL_RUPEE_SIGN` (`₨`), `Pkr::LAC`, `Pkr::LAKH`.
+Constants: `Pkr::SYMBOL` (`Rs.`), `Pkr::SYMBOL_PKR` (`PKR`), `Pkr::SYMBOL_RUPEE_SIGN` (`₨`), `Pkr::LAC`, `Pkr::LAKH`.
 
 ## Testing
 
@@ -220,27 +202,46 @@ composer install
 vendor/bin/phpunit
 ```
 
-The test suite covers grouping, rounding, float artifacts, negative and zero
-values, very large amounts, unit roll-over in the short form, every word form
-and invalid input.
+The test suite covers grouping, rounding, float artifacts, negative and zero values, very large amounts, unit roll-over in the short form, every word form and invalid input.
+
+## FAQ
+
+### Is PKR Amount free?
+
+Yes. It is open source under the MIT License and installs from Packagist with `composer require asimcreative/pkr-amount`.
+
+### Which PHP versions are supported? Does it need Laravel?
+
+PHP 8.2 or newer; CI runs the tests on PHP 8.2, 8.3 and 8.4. It is framework-agnostic with zero runtime dependencies, so it works in Laravel, Symfony or plain PHP.
+
+### How do I format a number in lakh and crore in PHP?
+
+Call `Pkr::format(12345678.5)` to get `1,23,45,678.50`. Add `symbol: true` for `Rs. 1,23,45,678.50`, or use `Pkr::short()` for `1.2 Crore` style labels.
+
+### How do I write an amount in words for a cheque?
+
+`Pkr::words(123456.75)` returns `One Lakh Twenty-Three Thousand Four Hundred Fifty-Six Rupees and Seventy-Five Paisa`, and `Pkr::cheque()` returns the `Rupees ... Only` form used on cheques.
+
+### Why not use PHP's `number_format()`?
+
+`number_format()` only groups by thousands (`12,345,678.50`). This library groups by lakh and crore, writes amounts in words with lakh and crore, and does all maths on decimal strings, so `19.99` stays `19.99`.
+
+### Can it write the amount in Urdu?
+
+Not yet. Urdu amount in words is a planned contribution area, because Urdu number words from 1 to 99 are irregular and must be exactly right on financial documents.
 
 ## Contributing
 
 Contributions are welcome. Please:
 
 1. Open an issue first for larger changes so we can agree on the approach.
-2. Add tests for every change in behaviour; this is a money library, so edge
-   cases matter.
+2. Add tests for every change in behaviour; this is a money library, so edge cases matter.
 3. Keep it dependency-free and PHP 8.2 compatible.
 4. Run `vendor/bin/phpunit` before opening a pull request.
 
 ### Wanted: Urdu amount in words
 
-Amount in words in Urdu script (for example for bilingual receipts) is a
-planned contribution area. It is not included yet because Urdu number words
-from 1 to 99 are irregular and must be exactly right on financial documents.
-If you can contribute a carefully reviewed word list with tests, please open an
-issue.
+Amount in words in Urdu script (for example for bilingual receipts) is a planned contribution area. It is not included yet because Urdu number words from 1 to 99 are irregular and must be exactly right on financial documents. If you can contribute a carefully reviewed word list with tests, please open an issue.
 
 ## Changelog
 
