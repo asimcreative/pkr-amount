@@ -1,8 +1,12 @@
-# PKR Amount
+# PKR Amount: format Pakistani Rupee amounts in lakh/crore and words
+
+PKR Amount is a free, open-source PHP 8.2+ library for invoices, cheques and receipts that formats Pakistani Rupee amounts with lakh and crore grouping (`1,23,45,678.50`), short forms (`1.2 Crore`) and amounts in English words, with no dependencies and no float rounding surprises. It is built by [Muhammad Asim Saleem](https://www.asimsaleem.dev).
 
 [![CI](https://github.com/asimcreative/pkr-amount/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/pkr-amount/actions/workflows/ci.yml) [![Latest Version](https://img.shields.io/packagist/v/asimcreative/pkr-amount.svg)](https://packagist.org/packages/asimcreative/pkr-amount) [![Total Downloads](https://img.shields.io/packagist/dt/asimcreative/pkr-amount.svg)](https://packagist.org/packages/asimcreative/pkr-amount) [![PHP 8.2+](https://img.shields.io/badge/PHP-8.2%2B-777BB4?style=flat-square&logo=php&logoColor=white)](https://www.php.net) [![Dependencies](https://img.shields.io/badge/dependencies-none-brightgreen.svg?style=flat-square)](composer.json) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square)](LICENSE)
 
-**Format Pakistani Rupee amounts the way invoices, cheques and receipts need them.**
+```bash
+composer require asimcreative/pkr-amount
+```
 
 `number_format()` gives you `12,345,678.50`. A Pakistani invoice needs `1,23,45,678.50`, a property listing needs `1.2 Crore`, and a cheque needs `Rupees One Crore Twenty-Three Lakh ... Only`. This package does all three, with no dependencies and no float rounding surprises.
 
@@ -16,6 +20,8 @@ Pkr::short(23000000);           // "2.3 Crore"
 Pkr::words(123456.75);          // "One Lakh Twenty-Three Thousand Four Hundred Fifty-Six Rupees and Seventy-Five Paisa"
 Pkr::cheque(123456.75);         // "Rupees One Lakh Twenty-Three Thousand Four Hundred Fifty-Six and Seventy-Five Paisa Only"
 ```
+
+## Features
 
 - South Asian digit grouping (thousand, lakh, crore, arab).
 - Short form with Thousand, Lac, Crore and Arab.
@@ -197,6 +203,32 @@ vendor/bin/phpunit
 ```
 
 The test suite covers grouping, rounding, float artifacts, negative and zero values, very large amounts, unit roll-over in the short form, every word form and invalid input.
+
+## FAQ
+
+### Is PKR Amount free?
+
+Yes. It is open source under the MIT License and installs from Packagist with `composer require asimcreative/pkr-amount`.
+
+### Which PHP versions are supported? Does it need Laravel?
+
+PHP 8.2 or newer; CI runs the tests on PHP 8.2, 8.3 and 8.4. It is framework-agnostic with zero runtime dependencies, so it works in Laravel, Symfony or plain PHP.
+
+### How do I format a number in lakh and crore in PHP?
+
+Call `Pkr::format(12345678.5)` to get `1,23,45,678.50`. Add `symbol: true` for `Rs. 1,23,45,678.50`, or use `Pkr::short()` for `1.2 Crore` style labels.
+
+### How do I write an amount in words for a cheque?
+
+`Pkr::words(123456.75)` returns `One Lakh Twenty-Three Thousand Four Hundred Fifty-Six Rupees and Seventy-Five Paisa`, and `Pkr::cheque()` returns the `Rupees ... Only` form used on cheques.
+
+### Why not use PHP's `number_format()`?
+
+`number_format()` only groups by thousands (`12,345,678.50`). This library groups by lakh and crore, writes amounts in words with lakh and crore, and does all maths on decimal strings, so `19.99` stays `19.99`.
+
+### Can it write the amount in Urdu?
+
+Not yet. Urdu amount in words is a planned contribution area, because Urdu number words from 1 to 99 are irregular and must be exactly right on financial documents.
 
 ## Contributing
 
