@@ -73,6 +73,14 @@ final class ShortTest extends TestCase
         $this->assertSame('3 Arab', Pkr::short(3000000000, labels: ['crore' => 'Cr']));
     }
 
+    public function test_unknown_label_key_is_rejected(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('Unknown label key "lac"');
+
+        Pkr::short(1250000, labels: ['lac' => 'L']);
+    }
+
     public function test_symbol(): void
     {
         $this->assertSame('Rs. 12.5 Lac', Pkr::short(1250000, symbol: true));
