@@ -86,6 +86,8 @@ final class Pkr
      *                                         e.g. ['thousand' => 'K'] for "45 K".
      * @param  string  $separator  Placed between the number and the label.
      * @param  string|bool  $symbol  true for "Rs.", false for none, or any prefix.
+     *
+     * @throws InvalidArgumentException for a negative precision or an unknown label key.
      */
     public static function short(
         int|float|string $amount,
@@ -97,6 +99,14 @@ final class Pkr
     ): string {
         if ($precision < 0) {
             throw new InvalidArgumentException('The precision must be zero or more.');
+        }
+
+        $unknown = array_diff(array_keys($labels), ['thousand', 'lakh', 'crore', 'arab']);
+        if ($unknown !== []) {
+            throw new InvalidArgumentException(sprintf(
+                'Unknown label key "%s". Use thousand, lakh, crore or arab.',
+                (string) reset($unknown),
+            ));
         }
 
         $labels = array_replace([
