@@ -10,6 +10,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - `Pkr::short()` now throws an `InvalidArgumentException` for an unknown key in `labels` (such as `lac` instead of `lakh`). Before, a typo was silently ignored and the default label was printed.
 
+### Changed
+
+- The test suite now runs every one-line example in the README and compares the result with the one written next to it.
+
 ## 1.0.1 - 2026-12-16
 
 ### Changed
