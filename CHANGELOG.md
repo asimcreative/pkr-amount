@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- `Pkr::parse()` reads a formatted amount (`Rs. 1,23,456.50`, `123,456`, `1,500/-`, `(1,500.00)`) back into a plain numeric string. Commas in unusual places are rejected instead of guessed.
+
 ### Fixed
 
 - `Pkr::short()` now throws an `InvalidArgumentException` for an unknown key in `labels` (such as `lac` instead of `lakh`). Before, a typo was silently ignored and the default label was printed.
