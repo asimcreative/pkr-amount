@@ -202,7 +202,7 @@ composer install
 vendor/bin/phpunit
 ```
 
-The test suite covers grouping, rounding, float artifacts, negative and zero values, very large amounts, unit roll-over in the short form, every word form and invalid input.
+The test suite covers grouping, rounding, float artifacts, negative and zero values, very large amounts, unit roll-over in the short form, every word form and invalid input. It also runs the examples in this README.
 
 ## FAQ
 
