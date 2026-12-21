@@ -68,6 +68,44 @@ final class Pkr
     }
 
     /**
+     * Read a formatted amount back into a plain numeric string.
+     *
+     *     Pkr::parse('Rs. 1,23,456.50')   // "123456.50"
+     *     Pkr::parse('1,500/-')           // "1500"
+     *     Pkr::parse('(1,500.00)')        // "-1500.00"
+     *
+     * Accepts everything format() returns with its own symbols: an optional
+     * Rs, Rs., PKR or ₨ prefix, lakh (1,23,456) or thousands (123,456)
+     * grouping, and a minus sign or parentheses for negatives. The "/-" or
+     * "/=" written after amounts on bills is dropped. Digits are never
+     * rounded, and the result can be passed to every other method.
+     *
+     * @throws InvalidArgumentException for anything else, including commas in
+     *                                  other places ("1,5" is not read as 1.5 or 15).
+     */
+    public static function parse(string $text): string
+    {
+        // Spreadsheets and web pages often put a no-break space after the symbol.
+        $clean = trim(str_replace("\u{00A0}", ' ', $text));
+
+        $parentheses = preg_match('/^\((.+)\)$/Ds', $clean, $m) === 1;
+        $clean = $parentheses ? trim($m[1]) : $clean;
+
+        $number = '(\d+|[1-9]\d{0,2}(?:,\d{3})+|[1-9]\d?(?:,\d{2})*,\d{3})((?:\.\d+)?)';
+        $matched = preg_match('~^(-?)\s*(?:(?:Rs\.?|PKR|₨)\s*)?' . $number . '\s*(?:/[-=])?$~Diu', $clean, $m);
+
+        if ($matched !== 1 || ($parentheses && $m[1] === '-')) {
+            throw new InvalidArgumentException(sprintf('"%s" is not a valid amount.', $text));
+        }
+
+        $integer = ltrim(str_replace(',', '', $m[2]), '0');
+        $value = ($integer === '' ? '0' : $integer) . $m[3];
+        $negative = ($parentheses || $m[1] === '-') && trim($value, '0.') !== '';
+
+        return ($negative ? '-' : '') . $value;
+    }
+
+    /**
      * Short, human-readable form using Thousand, Lac, Crore and Arab.
      *
      *     Pkr::short(950)          // "950"

@@ -66,6 +66,20 @@ Pkr::format(-1500, symbol: true, parentheses: true);  // "(Rs. 1,500.00)"
 
 The prefix is always followed by one space. A value that rounds to zero is never shown as negative (`Pkr::format(-0.001)` is `"0.00"`).
 
+### Reading formatted amounts: `Pkr::parse()`
+
+Turns a formatted amount, for example from a form field or a spreadsheet, into a plain numeric string that every other method accepts:
+
+```php
+Pkr::parse('Rs. 1,23,456.50');   // "123456.50"
+Pkr::parse('123,456');           // "123456"
+Pkr::parse('1,500/-');           // "1500"
+Pkr::parse('(1,500.00)');        // "-1500.00"
+Pkr::parse('1,5');               // throws InvalidArgumentException
+```
+
+It accepts an optional `Rs`, `Rs.`, `PKR` or `₨` prefix, lakh or thousands grouping, a minus sign or parentheses, and the `/-` or `/=` written after amounts on bills. Commas in any other place are rejected instead of guessed. Digits are never rounded.
+
 ### Short form: `Pkr::short()`
 
 ```php
@@ -161,7 +175,7 @@ Blade::directive('pkr', fn (string $expression) => "<?php echo e(\\AsimCreative\
 
 ## Input and precision
 
-All methods accept `int|float|string`:
+All methods except `parse()`, which takes a string, accept `int|float|string`:
 
 - **int**: used as-is, including `PHP_INT_MIN` and `PHP_INT_MAX`.
 - **numeric string**: `"1500"`, `"-1500.75"`, `"+.5"`, `"1.5e6"`, with surrounding whitespace allowed. Strings have no size limit, so use them for amounts that must stay exact beyond float precision (about 15 significant digits).
@@ -169,13 +183,14 @@ All methods accept `int|float|string`:
 
 After that, rounding works on the decimal digits only. No float arithmetic is used.
 
-Invalid input throws `InvalidArgumentException`: empty strings, text, thousands separators (`"1,500"` is rejected on purpose, because a comma can also be a decimal separator), `INF` and `NAN`.
+Invalid input throws `InvalidArgumentException`: empty strings, text, thousands separators (`"1,500"` is rejected on purpose, because a comma can also be a decimal separator; use `Pkr::parse()` for formatted input), `INF` and `NAN`.
 
 ## API reference
 
 | Method | Returns |
 | --- | --- |
 | `Pkr::format(int\|float\|string $amount, int $decimals = 2, string\|bool $symbol = false, bool $parentheses = false)` | Grouped amount, e.g. `"1,23,45,678.50"` |
+| `Pkr::parse(string $text)` | Plain numeric string from a formatted amount, e.g. `"123456.50"`; throws when it is not one |
 | `Pkr::short(int\|float\|string $amount, int $precision = 1, string $lakh = Pkr::LAC, array $labels = [], string $separator = ' ', string\|bool $symbol = false)` | Short form, e.g. `"12.5 Lac"` |
 | `Pkr::words(int\|float\|string $amount, string $lakh = Pkr::LAKH, bool $hyphen = true)` | Amount in words |
 | `Pkr::cheque(int\|float\|string $amount, string $lakh = Pkr::LAKH, bool $hyphen = true)` | Cheque wording; throws for negative amounts |
