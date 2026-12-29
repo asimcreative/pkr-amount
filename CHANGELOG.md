@@ -25,6 +25,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - README: install instructions now add the GitHub repository as a Composer VCS repository first, because the package is not on Packagist yet.
 - README: removed the Packagist version and download badges, which showed "not found".
 
+Note: the package has been on Packagist since 2026-12-17, the day after this release, so `composer require asimcreative/pkr-amount` works without the VCS repository and the README shows the Packagist badges again.
+
 ## 1.0.0 - 2026-12-16
 
 ### Added
